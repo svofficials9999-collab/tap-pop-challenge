@@ -1100,9 +1100,8 @@ var GAMES=[
    var w=el.querySelector('#s7sw');w.textContent=COLS[wi][1][isTe()?0:1];w.style.color=COLS[ci][0];
    var o=el.querySelector('#s7so');o.innerHTML='';
    var idx=[0,1,2,3,4];for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=idx[i];idx[i]=idx[j];idx[j]=x}
-   idx.slice(0,4).forEach(function(k){if(k===cur)return;var btn=mk(k);o.appendChild(btn)});
-   if(!o.children.length||Math.random()<.99){var b2=mk(cur);var p=Math.floor(Math.random()*(o.children.length+1));o.insertBefore(b2,o.children[p]||null)}
-   while(o.children.length>4)o.removeChild(o.lastChild);
+   idx.filter(function(k){return k!==cur}).slice(0,3).forEach(function(k){o.appendChild(mk(k))});
+   var b2=mk(cur);o.insertBefore(b2,o.children[Math.floor(Math.random()*(o.children.length+1))]||null);
   }
   function mk(k){
    var btn=document.createElement('button');btn.className='s7opt';btn.textContent=COLS[k][1][isTe()?0:1];btn.style.borderColor=COLS[k][0];btn.style.color=COLS[k][0];
